@@ -1,0 +1,202 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(180deg, #ff758c, #ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:auto;
+    position:relative;
+}
+
+.story{
+    width:100%;
+    max-width:430px;
+    height:100vh;
+    padding:20px;
+    text-align:center;
+    color:white;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.fotos{
+    display:flex;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.fotos img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid white;
+}
+
+.corazon{
+    font-size:45px;
+    margin:10px;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    font-size:26px;
+}
+
+h2{
+    font-size:20px;
+    margin:10px 0;
+}
+
+#contador{
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:15px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#si{
+    background:white;
+    color:#ff1e56;
+    font-weight:bold;
+}
+
+#no{
+    background:#ff1e56;
+    color:white;
+    position:fixed;
+    top:70%;
+    left:50%;
+    transform:translate(-50%, -50%);
+}
+
+#respuesta{
+    margin-top:25px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="story">
+
+<div class="fotos">
+    <img src="https://i.ibb.co/qYrRGv4k/ella-jpg.jpg" alt="ella">
+    <img src="https://i.ibb.co/TxdVyHwt/el-jpg.jpg" alt="Él">
+</div>
+
+<div class="corazon">❤️</div>
+
+<h1>Manuel</h1>
+
+<h2>¿Quieres ser mi San Valentín?</h2>
+
+<div id="contador"></div>
+
+<button id="si" onclick="acepto()">Sí</button>
+<button id="no">No</button>
+
+<div id="respuesta"></div>
+
+</div>
+
+<script>
+// CONTADOR
+let fechaObjetivo = new Date("Feb 14, 2026 00:00:00").getTime();
+
+setInterval(function(){
+    let ahora = new Date().getTime();
+    let diferencia = fechaObjetivo - ahora;
+
+    let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    let horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    let minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    let segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+    dias + "d " + horas + "h " + minutos + "m " + segundos + "s ";
+}, 1000);
+
+// BOTÓN SÍ
+function acepto(){
+    document.getElementById("respuesta").innerHTML =
+    "vez yo sabia que si (no tenias de otra), Te Amo muchísimo ❤️";
+}
+
+// BOTÓN NO QUE HUYE SIEMPRE
+let botonNo = document.getElementById("no");
+
+// 🔥 AGREGADO: posición inicial al lado del botón Sí
+window.addEventListener("load", function(){
+    let botonSi = document.getElementById("si");
+    let rect = botonSi.getBoundingClientRect();
+
+    botonNo.style.transform = "none";
+    botonNo.style.left = rect.right + 10 + "px";
+    botonNo.style.top = rect.top + "px";
+});
+
+function mover(){
+    let ancho = window.innerWidth - botonNo.offsetWidth;
+    let alto = window.innerHeight - botonNo.offsetHeight;
+
+    let nuevaX = Math.random() * ancho;
+    let nuevaY = Math.random() * alto;
+
+    botonNo.style.transform = "none";
+    botonNo.style.left = nuevaX + "px";
+    botonNo.style.top = nuevaY + "px";
+}
+
+// Se mueve cuando el mouse se acerca
+botonNo.addEventListener("mousemove", mover);
+botonNo.addEventListener("mouseenter", mover);
+
+// Se mueve cuando intentan tocarlo (celular)
+botonNo.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    mover();
+});
+
+// Se mueve si intentan hacer click
+botonNo.addEventListener("click", function(e){
+    e.preventDefault();
+    mover();
+});
+</script>
+
+</body>
+</html>
